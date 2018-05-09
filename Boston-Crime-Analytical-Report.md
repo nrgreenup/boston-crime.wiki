@@ -50,3 +50,22 @@ After cleaning the crime data, I [imported](http://desktop.arcgis.com/en/arcmap/
 
 ![](https://github.com/nrgreenup/boston-crime/blob/master/map-crime_race_income.jpg)
 
+### R Analyses
+A visual examination of the choropleth maps hints toward the conclusion that crime rates are negatively associated with both the percent of an area that is White (hereinafter, racial composition) and median income. To further examine this, I examine scatterplots of racial composition and median income as predictors of crime rates. I create these using `ggplot2` (below code is example):
+
+```{r}
+cor(crime$crime_norm, crime$Percent_White)
+crime_plot_race_unfiltered_xRACE <-ggplot(crime, aes(x = crime$Percent_White, y = crime$crime_norm)) +
+  geom_point(col = "red") +
+  geom_smooth(method = "lm") +
+  labs(title ="Crimes per Capita by Racial Composition", caption = "Correlation = -0.039", x = "Percent White", y = "Crimes per Capita") +
+  theme(plot.title = element_text(hjust = 0.5)) 
+print(crime_plot_race_unfiltered_xRACE)
+ggsave("plot-crime_unfiltered_xRACE.png" , width = 5, height = 5)
+```
+
+<img src="https://github.com/nrgreenup/boston-crime/blob/master/plot-crime_unfiltered_xRACE.png" width="400"> <img src="https://github.com/nrgreenup/boston-crime/blob/master/plot-crime_unfiltered_xINCOME.png" width="400">
+
+It is clear in both instances that the regression line is heavily influenced by a few outlying observations. For instance, Census Tract 9818 has the highest observed crime rate at nearly 2 crimes per capita. However, the area is largely non-residential (only 53 residents). Every resident is non-Hispanic white and the median income is just shy of $200,000. Thus, though for most of the data there appears to be a downward linear trend, outliers like this influence the linear trend line. To account for this, I next look at those observations where crimes per capita is less than 0.5. Once these outliers are accounted for, there appears to be a clear negative association between crime rates and both racial composition and median income.
+
+<img src="https://github.com/nrgreenup/boston-crime/blob/master/plot-crime_filtered_xRACE.png" width="400"> <img src="https://github.com/nrgreenup/boston-crime/blob/master/plot-crime_filtered_xINCOME.png" width="400">
