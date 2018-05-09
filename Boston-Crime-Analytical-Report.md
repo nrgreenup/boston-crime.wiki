@@ -99,7 +99,7 @@ The above analyses should be interpreted in light of a few important limitations
 + As outlined above, due to hardware limitations that precluded using the full crime data, only certain crimes were included in these analyses. A more thorough analysis that examines all crime data would yield a more detailed understanding. Further, because crimes are aggregated, the above analyses don't examine crimes _by type_, such as property crimes and violent crimes.
 + An area's crime rate is certainly a function of more than just racial composition and median income. A more nuanced analysis would account for more of these relevant characteristics.
 
-### References
+## References
 + Blau, Judith and Peter Blau. 1982. “The Cost of Inequality: Metropolitan Structure and Violent Crime.” American Sociological Review 47(1):114-129.
 + Braithwaite, John. 1979. “Inequality, Crime, and Public Policy.” Boston, MA: Routledge & Kegan Paul.
 + Gould, Eric, Bruce Weinberg, and David Mustard. “Crime Rates and Local Labor Market Opportunities in the United States.” The Review of Economics and Statistics 84(1):45-61.
