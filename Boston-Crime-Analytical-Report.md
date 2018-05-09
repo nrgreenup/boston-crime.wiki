@@ -68,3 +68,30 @@ ggsave("plot-crime_unfiltered_xRACE.png" , width = 5, height = 5)
 It is clear in both instances that the regression line is heavily influenced by a few outlying observations. For instance, Census Tract 9818 has the highest observed crime rate at nearly 2 crimes per capita. However, the area is largely non-residential (only 53 residents). Every resident is non-Hispanic white and the median income is just shy of $200,000. Thus, though for most of the data there appears to be a downward linear trend, outliers like this influence the linear trend line. To account for this, I next look at those observations where crimes per capita is less than 0.5. Once these outliers are accounted for, there appears to be a clear negative association between crime rates and both racial composition and median income.
 
 <img src="https://github.com/nrgreenup/boston-crime/blob/master/plot-crime_filtered_xRACE.png" width="300"> <img src="https://github.com/nrgreenup/boston-crime/blob/master/plot-crime_filtered_xINCOME.png" width="300">
+
+I also examined a [3D scatterplot](https://plot.ly/~nrgreenup/3/#/), created using `plotly`, to assess both racial composition and median income as joint predictors of crime rates:
+
+```{R}
+scatterplot_3d <- plot_ly(crime_filtered, x= ~Median_income , y = ~Percent_White, z = ~crime_norm,
+                          color = "red") %>% 
+  add_markers() %>%
+  layout(scene = list(xaxis = list(title = 'Median Income'),
+                      yaxis = list(title = 'Percent White'),
+                      zaxis = list(title = 'Crimes per Capita'))) 
+scatterplot_3d
+```
+
+Lastly, I estimated a multiple linear regression model. Once both covariates are included as predictors in the model, racial composition is the only significant predictor. Thus, while scatterplots indicate that both median income and racial composition have negative associations with crime rates, it appears that racial composition is the more important predictor of crime rates, both in terms of statistical significance and the magnitude of the coefficient.
+
+```{R}
+crime_multiple_lm <- lm(crime_norm ~ Median_income + Percent_White, data = crime_filtered)
+tidy_crime_mult_lm <- tidy(crime_multiple_lm)
+tidy_crime_mult_lm
+
+           term      estimate    std.error  statistic      p.value
+1   (Intercept)  1.631369e-01 1.170969e-02 13.9317845 1.659674e-29
+2 Median_income -7.796539e-08 2.225944e-07 -0.3502576 7.266004e-01
+3 Percent_White -9.397176e-04 2.331348e-04 -4.0307913 8.535178e-05
+```
+
+### Limitations
