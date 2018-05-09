@@ -8,4 +8,45 @@ These analyses served as the basis for the final project I submitted for a gradu
    + Median income is negatively associated with crime rates (Gould et al. 2002; Levitt 1999)
 
 ## Data Sources 
-Data for these analyses come from multiple sources. The shapefiles for Boston census tracts are taken from [US Census Bureau TIGER/Line Shapefiles](https://www.census.gov/geo/maps-data/data/tiger-line.html)
+Data for these analyses come from multiple sources. The [shapefiles](https://www.census.gov/geo/maps-data/data/tiger-line.html) (geospatial boundaries) for Boston census tracts are taken from US Census Bureau, as are [demographic data](https://factfinder.census.gov/faces/nav/jsf/pages/searchresults.xhtml?refresh=t) for each tract. Crime data is taken from the [City of Boston](https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system). The crime data includes detailed information for all criminal incidents the Boston Police Department responded to from August 2015 until April 2018, including the latitude and longitude where the incident occurred.
+
+## Analyses
+### Data Cleaning
+To prepare for analysis, I began by cleaning the crime data. Because of computer hardware and software limitations, I reduced the number of cases by selecting 20 different types of criminal incidents, keeping only those cases that **did not** contain missing values for latitude and longitude.
+```{r}
+# Load dplyr package
+library(dpylr)
+
+# Read in data
+crime <- read.csv("data-crime_incidents.csv")
+
+# Remove observations with missing information (N/A)
+crime <- na.omit(crime)
+
+# Remove observations with missing spatial information (missing latitude or longitude coded as -1)
+crime_filtered <- filter(crime, crime$Lat > -1 & crime$Long < -1)
+
+# Specify crimes of interest for analysis
+crimes_interested <- c("Auto Theft", "Aggravated Assault", "Larceny From Motor Vehicle",
+                       "Larceny", "Drug Violation", "Robbery",
+                       "Simple Assault", "Residential Burglary",
+                       "Firearm Violations", "Homicide", "HOME INVASION",
+                       "Offenses Against Child / Family", "Other Burglary", "Commercial Burglary",
+                       "Criminal Harassment", "Explosives", "HUMAN TRAFFICKING", "Manslaughter",
+                       "Burglary - No Property Taken", "Arson")
+
+# Keep only observations with crimes of interest
+crime_clean <- crime_filtered[crime_filtered$OFFENSE_CODE_GROUP %in% crimes_interested,]
+
+# Ensure that only the 20 crimes of interest are included
+unique(crime_clean$OFFENSE_CODE_GROUP)
+
+# Export data
+write.csv(crime_clean, "data-crime_incidents_cleaned.csv")
+```
+
+### ArcGIS Analyses
+After cleaning the crime data, I [imported](http://desktop.arcgis.com/en/arcmap/10.3/map/working-with-layers/adding-x-y-coordinate-data-as-a-layer.htm) the XY point locations into ArcGIS. Using ArcGIS' [select by location tool](http://desktop.arcgis.com/en/arcmap/10.3/map/working-with-layers/using-select-by-location.htm), I then intersected the crime point data with the Census tract shapefiles, providing the number of criminal incidents in each census tract. Next, I joined in the population size, racial composition, and median income for each census tract. After normalizing the crime count data by population size to obtain crime rates (i.e. crimes per capita), I created 3 choropleth maps that depict the crime rates, racial composition, and median income of each census tract in Boston.
+
+![](https://github.com/nrgreenup/boston-crime/blob/master/map-crime_race_income.jpg)
+
