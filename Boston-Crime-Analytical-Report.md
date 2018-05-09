@@ -95,3 +95,6 @@ tidy_crime_mult_lm
 ```
 
 ### Limitations
+The above analyses should be interpreted in light of a few important limitations. 
++ As outlined above, due to hardware limitations that precluded using the full crime data, only certain crimes were included in these analyses. A more thorough analysis that examines all crime data would yield a more detailed understanding. Further, because crimes are aggregated, the above analyses don't examine crimes _by type_, such as property crimes and violent crimes.
++
