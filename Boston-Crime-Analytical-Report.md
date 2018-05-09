@@ -7,3 +7,5 @@ These analyses served as the basis for the final project I submitted for a gradu
      & Blau 1982; Braithwaite 1979)
    + Median income is negatively associated with crime rates (Gould et al. 2002; Levitt 1999)
 
+## Data Sources 
+Data for these analyses come from multiple sources. The shapefiles for Boston census tracts are taken from [US Census Bureau TIGER/Line Shapefiles](https://www.census.gov/geo/maps-data/data/tiger-line.html)
