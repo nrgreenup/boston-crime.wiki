@@ -12,7 +12,7 @@ Data for these analyses come from multiple sources. The [shapefiles](https://www
 
 ## Analyses
 ### Data Cleaning
-To prepare for analysis, I began by cleaning the crime data. Because of computer hardware and software limitations, I reduced the number of cases by selecting 20 different types of criminal incidents, keeping only those cases that **did not** contain missing values for latitude and longitude.
+To prepare for analysis, I began by cleaning the crime data. Because of computer hardware and software limitations, I reduced the number of cases by selecting 20 different types of criminal incidents, keeping only those cases that contained values for latitude and longitude.
 ```{r}
 # Load dplyr package
 library(dpylr)
