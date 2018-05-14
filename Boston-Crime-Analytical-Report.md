@@ -51,7 +51,7 @@ After cleaning the crime data, I [imported](http://desktop.arcgis.com/en/arcmap/
 ![](https://github.com/nrgreenup/boston-crime/blob/master/map-crime_race_income.jpg)
 
 ### R Analyses
-A visual examination of the choropleth maps hints toward the conclusion that crime rates are negatively associated with both the percent of an area that is White (hereinafter, racial composition) and median income. To further examine this, I examine scatterplots of racial composition and median income as predictors of crime rates. I create these using `ggplot2` (below code is example):
+A visual examination of the choropleth maps hints toward the conclusion that crime rates are negatively associated with both the percent of an area that is white (hereinafter, racial composition) and median income. To further examine this, I examine scatterplots of racial composition and median income as predictors of crime rates. I create these using `ggplot2` (below code is example):
 
 ```{r}
 cor(crime$crime_norm, crime$Percent_White)
