@@ -1,6 +1,3 @@
-# Boston Crime Analyses
-The following report provides a detailed description of my analyses of Boston crime rates. To obtain the files used for analysis, see the [repository home page](https://github.com/nrgreenup/boston-crime).
-
 ## Contents
 _Introductory Information_   
 [Introduction](#introduction)   
@@ -20,6 +17,8 @@ These analyses served as the basis for the final project I submitted for a gradu
    + The proportion of the population that is white is negatively associated with crime rates (Liska & Bellair 1995; Blau 
      & Blau 1982; Braithwaite 1979)
    + Median income is negatively associated with crime rates (Gould et al. 2002; Levitt 1999)
+
+NOTE: The following report provides a detailed description of my analyses of Boston crime rates. To obtain the files used for analysis, see the [repository home page](https://github.com/nrgreenup/boston-crime).
 
 ## Data Sources 
 Data for these analyses come from multiple sources. The [shapefiles](https://www.census.gov/geo/maps-data/data/tiger-line.html) (geospatial boundaries) for Boston census tracts are taken from US Census Bureau, as are [demographic data](https://factfinder.census.gov/faces/nav/jsf/pages/searchresults.xhtml?refresh=t) for each tract. Crime data is taken from the [City of Boston](https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system). The crime data includes detailed information for all criminal incidents the Boston Police Department responded to from August 2015 until April 2018, including the latitude and longitude where the incident occurred.
